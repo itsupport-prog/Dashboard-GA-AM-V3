@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Hastari Corp · HCGA Dashboard</title>
+
+  <link rel="icon" href="https://lokerly.com/favicon.ico" type="image/x-icon"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f2f4f8;
+      --bg-inner:#f8fafc;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --brand:#E31E25;
+      --brand-2:#A11217;
+      --ring:rgba(227,30,37,.25);
+      --radius-lg:24px;
+      --radius-md:16px;
+      --shadow-soft:0 18px 45px rgba(15,23,42,.10);
+      --shadow-subtle:0 10px 30px rgba(15,23,42,.08);
+      --shadow-hover:0 22px 55px rgba(15,23,42,.18);
+      --nav-bg:rgba(15,23,42,.94);
+    }
+
+    [data-theme="dark"]{
+      --bg:#020617;
+      --bg-inner:#020617;
+      --card:rgba(15,23,42,.96);
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --ring:rgba(227,30,37,.45);
+      --shadow-soft:0 18px 45px rgba(0,0,0,.60);
+      --shadow-subtle:0 10px 30px rgba(0,0,0,.55);
+      --shadow-hover:0 24px 60px rgba(0,0,0,.85);
+      --nav-bg:rgba(15,23,42,.96);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    html,body{height:100%}
+
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans";
+      color:var(--text);
+      -webkit-tap-highlight-color:transparent;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(227,30,37,.08), transparent 60%),
+        radial-gradient(900px 500px at 0% 100%, rgba(15,23,42,.08), transparent 60%),
+        var(--bg);
+      padding-left:max(16px, env(safe-area-inset-left));
+      padding-right:max(16px, env(safe-area-inset-right));
+      padding-bottom:110px;
+      transition:background-color .25s ease,color .25s ease, background .25s ease;
+    }
+
+    /* BG khusus saat dropdown (forms/perdin) dibuka */
+    body.forms-open{
+      background:linear-gradient(180deg,#fff7f7,#fee2e2);
+    }
+    [data-theme="dark"] body.forms-open{
+      background:linear-gradient(180deg,#020617,#020617);
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 0 28px;
+      animation:fadeIn .4s ease-out;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(8px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:20px 26px;
+      margin-bottom:20px;
+      background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.86),
+        rgba(248,250,252,.96)
+      );
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.28);
+      box-shadow:var(--shadow-soft);
+      position:sticky;
+      top:8px;
+      z-index:20;
+      margin-left:auto;
+      margin-right:auto;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      padding-top:calc(18px + env(safe-area-inset-top));
+    }
+    [data-theme="dark"] .topbar{
+      background:linear-gradient(
+        135deg,
+        rgba(15,23,42,.96),
+        rgba(15,23,42,.92)
+      );
+      border-color:rgba(51,65,85,.8);
+    }
+
+    .topbar::after{
+      content:"";
+      position:absolute;
+      left:22px;
+      right:22px;
+      bottom:12px;
+      height:3px;
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      border-radius:999px;
+      pointer-events:none;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+      flex:1;
+    }
+    .brand img{
+      height:40px;
+      width:auto;
+      object-fit:contain;
+      border-radius:12px;
+      box-shadow:0 8px 18px rgba(15,23,42,.25);
+      background:#000;
+    }
+    .brand-title h1{
+      font-size:18px;
+      font-weight:700;
+      margin:0;
+      letter-spacing:.01em;
+    }
+    .brand-title p{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+      line-height:1.4;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:9px 16px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+      background:radial-gradient(circle at 0 0, rgba(255,255,255,.85), var(--card));
+      color:var(--text);
+      box-shadow:0 1px 0 rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.18);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      flex-shrink:0;
+      border:1px solid rgba(148,163,184,.35);
+      transition:transform .15s ease,box-shadow .15s ease,background .2s ease,border-color .2s ease;
+    }
+    .btn:hover{
+      box-shadow:0 8px 22px rgba(15,23,42,.28);
+      transform:translateY(-1px);
+      border-color:var(--ring);
+    }
+    .btn:active{
+      transform:translateY(0);
+      box-shadow:0 3px 10px rgba(15,23,42,.24);
+    }
+    .btn:focus-visible{
+      outline:2px solid var(--brand);
+      outline-offset:2px;
+    }
+
+    /* THEME MENU */
+    .theme-control{
+      position:relative;
+    }
+    .theme-menu{
+      position:absolute;
+      right:0;
+      top:115%;
+      background:#fafafa;
+      border-radius:16px;
+      padding:6px 0;
+      box-shadow:0 18px 40px rgba(15,23,42,.6);
+      min-width:180px;
+      z-index:50;
+    }
+    .theme-menu.hidden{
+      display:none;
+    }
+    .theme-menu button{
+      width:100%;
+      border:none;
+      background:transparent;
+      color:#0a0a0a;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 14px;
+      font-size:13px;
+      cursor:pointer;
+      text-align:left;
+    }
+    .theme-menu button .icon{
+      font-size:16px;
+    }
+    .theme-menu button:hover{
+      background:rgb(248, 248, 248);
+    }
+    .theme-menu button.theme-option-system{
+      border-top:1px solid rgba(75,85,99,.9);
+      margin-top:4px;
+      padding-top:11px;
+    }
+    .theme-menu button.active{
+      background:rgba(251,191,36,.18);
+      color:#fbbf24;
+    }
+
+    /* ===== ALERT BAR ===== */
+    .alert-row{
+      margin-bottom:14px;
+    }
+    .alert-pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      font-size:12px;
+      line-height:1.4;
+      box-shadow:0 10px 26px rgba(15,23,42,.16);
+      border:1px solid transparent;
+      background:linear-gradient(135deg,#f9fafb,#e5e7eb);
+      color:#111827;
+    }
+    .alert-pill span.icon{
+      font-size:16px;
+    }
+    .alert-pill strong{
+      font-weight:600;
+    }
+    .alert-pill--ok{
+      background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+      border-color:#6ee7b7;
+      color:#065f46;
+    }
+    .alert-pill--warn{
+      background:linear-gradient(135deg,#fffbeb,#fef3c7);
+      border-color:#facc15;
+      color:#92400e;
+    }
+    .alert-pill--danger{
+      background:linear-gradient(135deg,#fef2f2,#fee2e2);
+      border-color:#f87171;
+      color:#7f1d1d;
+    }
+    [data-theme="dark"] .alert-pill{
+      background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(15,23,42,.9));
+      border-color:rgba(55,65,81,.9);
+      color:#e5e7eb;
+    }
+    [data-theme="dark"] .alert-pill--ok{
+      background:linear-gradient(135deg,#064e3b,#022c22);
+      border-color:#34d399;
+    }
+    [data-theme="dark"] .alert-pill--warn{
+      background:linear-gradient(135deg,#78350f,#431407);
+      border-color:#facc15;
+    }
+    [data-theme="dark"] .alert-pill--danger{
+      background:linear-gradient(135deg,#7f1d1d,#450a0a);
+      border-color:#f97373;
+    }
+
+    .task-progress{
+      margin-top:6px;
+      width:100%;
+      height:4px;
+      border-radius:999px;
+      background:rgba(148,163,184,.25);
+      overflow:hidden;
+    }
+    .task-progress-fill{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ef4444,#fb923c);
+      transition:width .35s ease-out;
+    }
+
+    /* ===== STATS ===== */
+    .stats{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      margin-bottom:18px;
+    }
+    .stat-card{
+      background:linear-gradient(180deg, var(--card), var(--bg-inner));
+      border-radius:18px;
+      padding:12px 14px;
+      box-shadow:var(--shadow-subtle);
+      border:1px solid rgba(148,163,184,.25);
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .2s ease;
+    }
+    .stat-card:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-hover);
+      border-color:var(--ring);
+    }
+
+    .stat-label{
+      font-size:11px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      margin-bottom:2px;
+    }
+    .stat-value{
+      font-size:20px;
+      font-weight:700;
+    }
+    .stat-sub{
+      font-size:11px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    @media (min-width:768px){
+      .stats{
+        grid-template-columns:repeat(4, minmax(0,1fr));
+      }
+    }
+
+    /* ===== GRID & CARDS ===== */
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+    @media (min-width:768px){
+      .grid{
+        grid-template-columns:repeat(2, minmax(0,1fr));
+      }
+    }
+
+    .forms-card{
+      grid-column:1 / -1;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius-md);
+      padding:18px 18px 16px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow-subtle);
+      border:1px solid rgba(148,163,184,.28);
+      border-left:6px solid var(--brand);
+      transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .2s ease;
+    }
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-hover);
+      border-color:var(--ring);
+      background:linear-gradient(180deg,var(--card),var(--bg-inner));
+    }
+
+    .eyebrow{
+      font-size:11px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.3px;
+      margin-bottom:4px;
+    }
+    .card-head{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:6px;
+    }
+    .icon-pill{
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(circle at 0 0, rgba(227,30,37,.12), rgba(227,30,37,.04));
+      color:var(--brand);
+      font-size:17px;
+      box-shadow:0 4px 12px rgba(248,113,113,.35);
+    }
+    h2{
+      font-size:17px;
+      margin:0;
+    }
+    p{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:4px;
+      line-height:1.5;
+    }
+
+    .cta{
+      margin-top:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:9px 15px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      color:#fff;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:600;
+      box-shadow:0 10px 24px rgba(227,30,37,.45);
+      transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+    }
+    .cta span.arrow{font-size:14px}
+    .cta:hover{
+      transform:translateY(-1px);
+      box-shadow:0 16px 36px rgba(227,30,37,.55);
+      filter:brightness(1.05);
+    }
+    .cta:active{
+      transform:translateY(0);
+      box-shadow:0 8px 18px rgba(227,30,37,.45);
+    }
+    .cta:focus-visible{
+      outline:2px solid #fee2e2;
+      outline-offset:3px;
+    }
+
+    
+    details.forms-card{
+      background:var(--card);
+      border-radius:var(--radius-md);
+      padding:18px 18px 14px;
+      border:1px solid rgba(148,163,184,.28);
+      box-shadow:var(--shadow-subtle);
+      transition:box-shadow .15s ease,border-color .15s ease,background .2s ease;
+    }
+    details.forms-card[open]{
+      border-color:var(--ring);
+      box-shadow:var(--shadow-hover);
+      background:linear-gradient(180deg,var(--card),var(--bg-inner));
+    }
+    details.forms-card > summary{
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:var(--card);
+      border-radius:14px;
+      padding:14px 16px;
+      border:2px solid rgba(252,165,165,.9);
+      box-shadow:0 10px 26px rgba(248,113,113,.35);
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      user-select:none;
+      transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .2s ease;
+    }
+    details.forms-card > summary::-webkit-details-marker{display:none}
+    details.forms-card[open] > summary{
+      transform:translateY(-1px);
+      box-shadow:0 18px 40px rgba(248,113,113,.5);
+      background:linear-gradient(135deg,#fff7f7,#fee2e2);
+    }
+
+    .forms-header{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .forms-menu{
+      margin-top:12px;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(148,163,184,.28);
+      background:var(--bg-inner);
+    }
+    .forms-menu a{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:11px 14px;
+      font-size:13px;
+      text-decoration:none;
+      color:var(--text);
+      background:var(--card);
+      transition:background .15s ease,transform .1s ease;
+    }
+    .forms-menu a + a{
+      border-top:1px solid rgba(148,163,184,.25);
+    }
+    .forms-menu a:hover{
+      background:rgba(248,113,113,.06);
+      transform:translateY(-1px);
+    }
+    .badge{
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(148,163,184,.2);
+      font-size:10px;
+      color:var(--muted);
+      margin-left:auto;
+    }
+
+    
+    footer{
+      margin-top:20px;
+      margin-bottom:14px;
+      text-align:center;
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    
+    .bottom-nav{
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      padding:6px max(14px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom));
+      background:var(--nav-bg);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      z-index:40;
+      box-shadow:0 -6px 20px rgba(0,0,0,.4);
+    }
+    .bottom-nav button{
+      background:transparent;
+      border:none;
+      color:#cbd5f5;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:2px;
+      font-size:10px;
+      font-weight:500;
+      cursor:pointer;
+      flex:1;
+      padding:4px 0;
+      position:relative;
+      transition:color .15s ease,transform .1s ease;
+    }
+    .bottom-nav button span.icon{font-size:18px}
+    .bottom-nav button.active span.icon,
+    .bottom-nav button.active span.label{
+      color:#f97373;
+    }
+    .bottom-nav button.active::after{
+      content:"";
+      position:absolute;
+      left:25%;
+      right:25%;
+      bottom:-1px;
+      height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#fb7185,#f97316);
+    }
+    .bottom-nav button:active{
+      transform:translateY(1px);
+    }
+
+    @media (min-width:900px){
+      .bottom-nav{
+        width:100%;
+        max-width:640px;
+        left:50%;
+        right:auto;
+        transform:translateX(-50%);
+        border-radius:999px 999px 0 0;
+      }
+    }
+
+    @media (max-width:600px){
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .brand{
+        width:100%;
+      }
+      .theme-control{
+        align-self:flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="1630655248385.jpeg" alt="Logo Hastari Corporation" loading="lazy">
+        <div class="brand-title">
+          <h1>GA&AM Dashboard</h1>
+          <p>Hastari Corporation · General Affairs & Asset Management</p>
+        </div>
+      </div>
+
+      <!-- THEME CONTROL BARU -->
+      <div class="theme-control">
+        <button class="btn" id="themeToggleBtn" aria-haspopup="true" aria-expanded="false">
+          🖥️ System
+        </button>
+        <div class="theme-menu hidden" id="themeMenu" role="menu">
+          <button class="theme-option-light" data-theme-pref="light" role="menuitem">
+            <span class="icon">☀️</span><span>Light</span>
+          </button>
+          <button class="theme-option-dark" data-theme-pref="dark" role="menuitem">
+            <span class="icon">🌙</span><span>Dark</span>
+          </button>
+          <button class="theme-option-system" data-theme-pref="system" role="menuitem">
+            <span class="icon">🖥️</span><span>System</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ALERT DINAMIS -->
+    <section class="alert-row" aria-live="polite">
+      <div class="alert-pill alert-pill--ok" id="alertPill">
+        <span class="icon">✅</span>
+        <span id="alertText">Semua task dalam kondisi terkendali.</span>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="stats" id="dashboard">
+      <div class="stat-card">
+        <div class="stat-label">ACTIVE TASKS</div>
+        <div class="stat-value" id="stat-activeTasks">–</div>
+        <div class="stat-sub" id="stat-activeSubtitle">GA & AM in progress</div>
+        <div class="task-progress" aria-hidden="true">
+          <div class="task-progress-fill" id="taskProgressFill"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">VEHICLES</div>
+        <div class="stat-value" id="stat-vehicles">–</div>
+        <div class="stat-sub" id="stat-vehiclesSubtitle">Total registered vehicles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">HEAD OFFICE LAPTOPS</div>
+        <div class="stat-value" id="stat-laptops">–</div>
+        <div class="stat-sub" id="stat-laptopsSubtitle">Total HO laptops</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TODAY REQUESTS</div>
+        <div class="stat-value" id="stat-todayRequests">–</div>
+        <div class="stat-sub">ATK · Driver · GoCorp</div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="grid">
+      <section class="card" id="tasks" aria-labelledby="gaam">
+        <div class="eyebrow">Monitoring</div>
+        <div class="card-head">
+          <div class="icon-pill">📋</div>
+          <h2 id="gaam">Task Monitoring GA & AM</h2>
+        </div>
+        <p>Pantau progres tugas General Affair & Asset Management secara real-time menggunakan Google Sheets terpusat.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/1PCvJqdB-nllCxs7s1JpAuq_2RlSTZbOByENFo3tXCK8/edit?usp=sharing">
+          <span>Open</span><span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <section class="card" id="vehicles-card" aria-labelledby="kendaraan">
+        <div class="eyebrow">Fleet</div>
+        <div class="card-head">
+          <div class="icon-pill">🚗</div>
+          <h2 id="kendaraan">Vehicles Inventory</h2>
+        </div>
+        <p>Kelola data kendaraan operasional, jadwal servis, dan pajak tahunan/5 tahunan untuk memastikan compliance.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/1BJT7M-fq7wJSCcTHxMPVFd0kEyxXwNGYGCl8OL81gFY/edit?usp=sharing">
+          <span>Open</span><span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <section class="card" id="assets" aria-labelledby="laptop">
+        <div class="eyebrow">Assets</div>
+        <div class="card-head">
+          <div class="icon-pill">💻</div>
+          <h2 id="laptop">Pendataan Laptop HO</h2>
+        </div>
+        <p>Inventaris perangkat kerja Head Office untuk keperluan audit, peremajaan aset, dan penanganan insiden.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://docs.google.com/spreadsheets/d/18zz-vSxXIUyXrzBOg61ZGVS_SCQ2XjUm/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true">
+          <span>Open</span><span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <section class="card" id="emas" aria-labelledby="emas-title">
+        <div class="eyebrow">Platform</div>
+        <div class="card-head">
+          <div class="icon-pill">📊</div>
+          <h2 id="emas-title">EMAS</h2>
+        </div>
+        <p>Akses dashboard EMAS untuk monitoring aset, ticketing, dan pelaporan aktivitas GA secara terintegrasi.</p>
+        <a class="cta" target="_blank" rel="noopener"
+           href="https://emas.bodha.co.id/en/ga/asset/dashboard">
+          <span>Open</span><span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <!-- EXPAND 1: FORM OPERASIONAL HCGA -->
+      <details class="forms-card" id="forms">
+        <summary>
+          <div class="forms-header">
+            <div class="icon-pill">📝</div>
+            <span>Form Operasional HCGA</span>
+          </div>
+          <span style="font-size:14px;color:var(--muted);">Tap to expand ▾</span>
+        </summary>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted);">
+          Gunakan form berikut untuk permintaan ATK, pendataan aset, aktivasi GoCorp, dan jadwal driver.
+        </div>
+
+        <div class="forms-menu">
+          <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/12lgCJ8JSXlkXTt4eL_Da-d9rOhqZ3odJ?usp=sharing">
+            <span>Template CA, PR, dan Reimbursement</span><span class="badge">Template</span>
+          </a>
+          <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/12lgCJ8JSXlkXTt4eL_Da-d9rOhqZ3odJ?usp=sharing">
+            <span>CUTI ROSTER HNE SITE</span><span class="badge"> Data </span>
+          </a>
+
+
+          <a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdCMyu8IZOWjlgkJztk9iR3x7Mc-cGW3-A5S_RYvSErUP-XaQ/viewform?usp=sharing&ouid=117008477835318463631">
+            <span>Overtime General function</span> <span class="badge">Overtime</span>
+          </a>
+          
+          <a target="_blank" rel="noopener" href="https://forms.gle/bWDPsPLq251sDenS7">
+            <span>Form Permintaan ATK & Materai</span><span class="badge">Office supplies</span>
+          </a>
+          <a target="_blank" rel="noopener" href="https://docs.google.com/forms/u/8/d/1VH8TN_Xx0l101q974n1LwWSl6mKZUX1TBlzrQdD9lAE/edit?usp=drive_web&ouid=111965222919002650000">
+            <span>Form Pendataan Fisik Aset HJS</span><span class="badge">Asset check</span>
+          </a>
+          <a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/1EvN5UX7hzuR5azpw1dJ3FHXEHKKDlaTypU8rzVMwtWw/edit">
+            <span>Form Permintaan Aktivasi Fitur GoCorp</span><span class="badge">GoCorp</span>
+          </a>
+          <a target="_blank" rel="noopener" href="https://docs.google.com/forms/d/1b-ScBXpJh8BpecD6UC1mS0pxiqve33baJgcUwhpg8tU/edit">
+            <span>Form Jadwal Driver Hastaricorp</span><span class="badge">Transport</span>
+          </a>
+          
+          
+        </div>
+      </details>
+
+      
+      <details class="forms-card" id="perdin">
+        <summary>
+          <div class="forms-header">
+            <div class="icon-pill">✈️</div>
+            <span>Perjalanan Dinas (Perdin)</span>
+          </div>
+          <span style="font-size:14px;color:var(--muted);">Tap to expand ▾</span>
+        </summary>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted);">
+          Pilih data perjalanan dinas sesuai entitas perusahaan.
+        </div>
+        <div class="forms-menu">
+          <a href="https://docs.google.com/document/d/1aYxscVH_Gv3QMzGzkYn-Ae2s7gOt9Qck/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true" target="_blank" rel="noopener">
+            <span>Perdin ASI</span><span class="badge">Travel</span>
+          </a>
+          <a href="https://docs.google.com/document/d/1SMmQ8eW34uv-JS5mhz4HrJK8nafBFFUb/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true" target="_blank" rel="noopener">
+            <span>Perdin BPN</span><span class="badge">Travel</span>
+          </a>
+          <a href="https://docs.google.com/document/d/1-6JgRwB01LPlLMxIIm-LPi7LbJylx9QX/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true" target="_blank" rel="noopener">
+            <span>Perdin HAI</span><span class="badge">Travel</span>
+          </a>
+          <a href="https://docs.google.com/document/d/1FfpQ0drKzmivLTrPWkd--QRapiIYvVxb/edit?usp=sharing&ouid=111965222919002650000&rtpof=true&sd=true" target="_blank" rel="noopener">
+            <span>Perdin HAP</span><span class="badge">Travel</span>
+          </a>
+        </div>
+      </details>
+    </main>
+
+    <footer>© 2025 Hastari Corporation — Divisi HCGA.</footer>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <button data-target="dashboard" class="active">
+      <span class="icon">🏠</span><span class="label">Dashboard</span>
+    </button>
+    <button data-target="assets">
+      <span class="icon">💻</span><span class="label">Assets</span>
+    </button>
+    <button data-target="vehicles-card">
+      <span class="icon">🚗</span><span class="label">Vehicles</span>
+    </button>
+    <button data-target="forms">
+      <span class="icon">📝</span><span class="label">Forms</span>
+    </button>
+  </nav>
+
+  <script>
+    
+    const themeBtn   = document.getElementById('themeToggleBtn');
+    const themeMenu  = document.getElementById('themeMenu');
+    const themeItems = themeMenu.querySelectorAll('[data-theme-pref]');
+    const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(pref){
+      
+      localStorage.setItem('hcga-theme-pref', pref);
+
+      
+      let mode;
+      if (pref === 'system'){
+        mode = mqDark.matches ? 'dark' : 'light';
+      } else {
+        mode = pref; // 'light' atau 'dark'
+      }
+      document.documentElement.dataset.theme = mode;
+
+      
+      const labelMap = {
+        light: '☀️ Light',
+        dark: '🌙 Dark',
+        system: '🖥️ System'
+      };
+      themeBtn.textContent = labelMap[pref] || 'Theme';
+
+      // update state aktif di menu
+      themeItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.themePref === pref);
+      });
+    }
+
+    function loadInitialTheme(){
+      // dukung setting lama kalau ada (hcga-theme)
+      const legacy = localStorage.getItem('hcga-theme');
+      let storedPref = localStorage.getItem('hcga-theme-pref');
+
+      if (!storedPref){
+        if (legacy === 'dark' || legacy === 'light'){
+          storedPref = legacy;
+        } else {
+          storedPref = 'system';
+        }
+      }
+      applyTheme(storedPref);
+    }
+
+    // sistem berubah (misal macOS pindah dark/light) -> ikut kalau pref = system
+    mqDark.addEventListener('change', () => {
+      const pref = localStorage.getItem('hcga-theme-pref') || 'system';
+      if (pref === 'system') applyTheme('system');
+    });
+
+    
+    themeBtn.addEventListener('click', () => {
+      const isHidden = themeMenu.classList.contains('hidden');
+      themeMenu.classList.toggle('hidden', !isHidden);
+      themeBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    
+    themeItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const pref = item.dataset.themePref;
+        applyTheme(pref);
+        themeMenu.classList.add('hidden');
+        themeBtn.setAttribute('aria-expanded','false');
+      });
+    });
+
+    
+    document.addEventListener('click', (e) => {
+      if (!themeMenu.classList.contains('hidden')) {
+        if (!themeMenu.contains(e.target) && !themeBtn.contains(e.target)) {
+          themeMenu.classList.add('hidden');
+          themeBtn.setAttribute('aria-expanded','false');
+        }
+      }
+    });
+
+    loadInitialTheme();
+
+    
+    const navButtons = document.querySelectorAll('.bottom-nav button');
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+
+        if (targetId === 'dashboard') {
+          window.scrollTo({ top: 0, behavior:'smooth' });
+        } else {
+          const section = document.getElementById(targetId);
+          if (section) {
+            if (targetId === 'forms' && section.tagName.toLowerCase() === 'details') {
+              section.open = true;
+            }
+            section.scrollIntoView({ behavior:'smooth', block:'start' });
+          }
+        }
+
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    const sections = ['dashboard','assets','vehicles-card','forms'].map(id => document.getElementById(id));
+    window.addEventListener('scroll', () => {
+      let current = 'dashboard';
+      const offset = 140;
+      sections.forEach(sec => {
+        if (sec && sec.getBoundingClientRect().top - offset <= 0) current = sec.id;
+      });
+
+      navButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-target') === current);
+      });
+    });
+
+    
+    const detailCards = document.querySelectorAll('details.forms-card');
+    function updateBodyBg(){
+      const anyOpen = Array.from(detailCards).some(d => d.open);
+      document.body.classList.toggle('forms-open', anyOpen);
+    }
+    detailCards.forEach(d => d.addEventListener('toggle', updateBodyBg));
+    updateBodyBg();
+
+    
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzFFKgzcwR_Hqy7hboFIpfUJDog5Znm39UiLlyrgC2pEnA4kl_RI0sF_BWYOPNyJtN0/exec';
+
+    async function loadStats() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        document.getElementById('stat-activeTasks').textContent   = data.activeTasks ?? '–';
+        document.getElementById('stat-vehicles').textContent      = data.vehicles ?? '–';
+        document.getElementById('stat-laptops').textContent       = data.laptops ?? '–';
+        document.getElementById('stat-todayRequests').textContent = data.todayRequests ?? '–';
+
+        if (typeof data.totalTasks === 'number' && data.totalTasks > 0) {
+          const active = data.activeTasks ?? 0;
+          const ratio = Math.min(active / data.totalTasks, 1);
+          const fillEl = document.getElementById('taskProgressFill');
+          if (fillEl) {
+            fillEl.style.width = (ratio * 100).toFixed(1) + '%';
+          }
+        }
+
+        const alertPill = document.getElementById('alertPill');
+        const alertText = document.getElementById('alertText');
+        if (alertPill && alertText && typeof data.totalTasks === 'number' && data.totalTasks > 0) {
+          const active = data.activeTasks ?? 0;
+          const ratio = active / data.totalTasks;
+
+          alertPill.classList.remove('alert-pill--ok','alert-pill--warn','alert-pill--danger');
+
+          if (ratio <= 0.35) {
+            alertPill.classList.add('alert-pill--ok');
+            alertText.textContent = `Backlog aman: ${active} dari ${data.totalTasks} task sedang aktif.`;
+            alertPill.querySelector('.icon').textContent = '✅';
+          } else if (ratio <= 0.7) {
+            alertPill.classList.add('alert-pill--warn');
+            alertText.textContent = `Perlu perhatian: ${active} dari ${data.totalTasks} task masih aktif. Pertimbangkan prioritas ulang.`;
+            alertPill.querySelector('.icon').textContent = '⚠️';
+          } else {
+            alertPill.classList.add('alert-pill--danger');
+            alertText.textContent = `Backlog tinggi: ${active} dari ${data.totalTasks} task aktif. Segera review resource & prioritas.`;
+            alertPill.querySelector('.icon').textContent = '🔥';
+          }
+        }
+
+        if (typeof data.totalTasks === 'number') {
+          const sub = `${data.activeTasks ?? 0} of ${data.totalTasks} tasks aktif`;
+          document.getElementById('stat-activeSubtitle').textContent = sub;
+        }
+      } catch (err) {
+        console.error('Gagal load stats:', err);
+        document.getElementById('stat-activeSubtitle').textContent = 'Gagal mengambil data dari Sheet';
+      }
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
